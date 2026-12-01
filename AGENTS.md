@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The site is static HTML in public/ (home.html, pricing.html, offer.js, live-code.js); "/" redirects to /home.html. Why: user wants their own HTML used directly with minimal changes.

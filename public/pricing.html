@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pricing | UP26.in Web Development Plans</title>
+<meta name="description" content="UP26.in website development plans – Starter, Pro, Pro Max and Custom with limited-time discounts."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>body{background:#030303;color:#fff;font-family:Inter,sans-serif}.serif{font-family:'Instrument Serif',serif}
+.card{transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s}.card:hover{transform:translateY(-10px)}</style>
+</head>
+<body class="min-h-screen">
+<header class="sticky top-4 z-50 px-4">
+  <nav class="mx-auto flex max-w-3xl items-center justify-between gap-4 rounded-full border border-white/10 bg-black/70 px-5 py-2.5 backdrop-blur-xl">
+    <a href="/home.html" class="serif text-2xl">UP26.in</a>
+    <div class="hidden sm:flex items-center gap-6 text-[11px] uppercase tracking-[0.16em] text-neutral-400">
+      <a href="/home.html#web-demos" class="hover:text-white">Web Demos</a>
+      <a href="/pricing.html" class="rounded border border-amber-300 px-1.5 text-amber-300">Pricing</a>
+      <a href="/home.html#integration" class="hover:text-white">Protocol</a>
+    </div>
+    <a href="/home.html#web-demos" class="rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black">Explore Demos</a>
+  </nav>
+</header>
+<main class="mx-auto max-w-6xl px-4 sm:px-6 pb-24">
+  <div class="mt-8 flex items-center justify-between">
+    <a href="/home.html" class="rounded-full border border-white/15 px-4 py-1.5 text-xs text-neutral-300 hover:text-white">← Back to Home</a>
+    <span class="hidden sm:block font-mono text-[10px] tracking-[0.2em] text-cyan-400">UP26.IN TRANSPARENT PACKAGES</span>
+  </div>
+  <h1 class="serif mt-10 text-center text-5xl sm:text-7xl leading-[1.02]">Web Development Plans<br/>Built for Growth.</h1>
+  <p class="mt-5 text-center text-sm text-neutral-400">Choose a launch-ready package with flat limited-period discounts or request a custom enterprise build.</p>
+  <div id="offerBanner" class="mt-12"></div>
+  <div id="plans" class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+</main>
+<script>
+var WA='https://wa.me/?text=';
+var P=[
+ {n:'Starter Plan',tag:'SAVE ₹2,000',tc:'text-emerald-300 border-emerald-500/40',lc:'text-cyan-400',o:'₹3,000',p:'₹1,000',d:'Ideal for personal brands, freelancers & local businesses getting online fast.',f:['Portfolio Website','WhatsApp Button','Business Details','Basic Website Features','Mobile Responsive Design','24-Hour Web Support'],b:'Choose Starter',bc:'border border-white/15 text-white hover:bg-white/10'},
+ {n:'Pro Plan',tag:'POPULAR',tc:'bg-violet-500 text-white border-violet-500',lc:'text-neutral-300',o:'₹10,000',p:'₹8,000',d:'High-converting 3D animated multi-page website engineered to rank on Google.',f:['Everything in Starter','Premium 3D Website','Smooth Animations','Multiple Categories & Pages','SEO Optimization','Google Ranking Setup'],b:'Choose Pro Plan',bc:'bg-white text-black hover:bg-neutral-200',hl:1},
+ {n:'Pro Max Plan',tag:'SAVE ₹10,000',tc:'text-emerald-300 border-emerald-500/40',lc:'text-emerald-400',o:'₹45,000',p:'₹35,000',d:'Full-stack business powerhouse with payments, custom domain & admin panel.',f:['Everything in Pro','Online Payment Integration','Custom Domain','Backend Server','Advanced Admin Dashboard','Complete Website Management System'],b:'Choose Pro Max',bc:'border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'},
+ {n:'Custom Plan',tag:'ENTERPRISE',tc:'text-amber-300 border-amber-400/50',lc:'text-amber-300',d:'Custom pricing based on requirements for ambitious platforms and workflows.',f:['Custom pricing based on requirements','Fully customized website and web application development','CRM, E-commerce, Automation and Advanced Integrations','Contact for a Custom Quote'],b:'Contact for a Custom Quote',bc:'border border-amber-400/50 text-amber-300 hover:bg-amber-400/10'}];
+plans.innerHTML=P.map(function(x){
+ return '<div class="card flex flex-col rounded-3xl border '+(x.hl?'border-violet-500/60 bg-gradient-to-b from-violet-950/40 to-[#08080b] shadow-[0_0_40px_-12px_rgba(139,92,246,.6)]':'border-white/10 bg-[#08080b]')+' p-6">'+
+ '<div class="flex items-center justify-between"><span class="font-mono text-[10px] uppercase tracking-[0.25em] '+x.lc+'">'+x.n+'</span><span class="rounded-full border px-2 py-0.5 font-mono text-[9px] font-bold '+x.tc+'">'+x.tag+'</span></div>'+
+ (x.p?'<div class="mt-6 flex items-baseline gap-3"><s class="text-sm text-neutral-500">'+x.o+'</s><span class="text-4xl font-extrabold">'+x.p+'</span></div>':'<div class="serif mt-5 text-4xl">Custom Quote</div>')+
+ '<p class="mt-2 text-xs text-neutral-400">'+x.d+'</p><hr class="my-6 border-white/10"/>'+
+ '<ul class="flex-1 space-y-3 text-sm text-neutral-200">'+x.f.map(function(f,i){return '<li class="flex gap-2"><span class="'+x.lc+'">✓</span><span'+(i==0&&f.indexOf('Everything')==0?' class="font-semibold"':'')+'>'+f+'</span></li>'}).join('')+'</ul>'+
+ '<a target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Hi UP26.in, I am interested in the '+x.n+(x.p?' ('+x.p+')':'')+'.')+'" class="mt-8 block rounded-full py-3 text-center text-xs font-bold uppercase tracking-wider transition '+x.bc+'">'+x.b+' ↗</a></div>';
+}).join('');
+</script>
+<script src="/offer.js"></script>
+</body>
+</html>

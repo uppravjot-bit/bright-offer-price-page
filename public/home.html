@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP26.in | Best Website Developers & Interactive Web Demo Showcase</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --synapse-bg: #030303;
+      --synapse-glass: rgba(10, 10, 10, 0.72);
+      --synapse-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    body {
+      background-color: #030303;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    .font-sans {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @keyframes synapseEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-hero-title {
+      opacity: 0;
+      animation: synapseEnter 0.8s var(--synapse-ease) 0.1s forwards;
+    }
+    .animate-hero-sub {
+      opacity: 0;
+      animation: synapseEnter 0.8s var(--synapse-ease) 0.25s forwards;
+    }
+    .animate-hero-btn {
+      opacity: 0;
+      animation: synapseEnter 0.8s var(--synapse-ease) 0.4s forwards;
+    }
+
+    @keyframes synapseMarquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-33.3333%);
+      }
+    }
+
+    .animate-marquee {
+      animation: synapseMarquee 40s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* 3D Cinematic Demo Cards Slider */
+    .demo-stage {
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+
+    .demo-card-3d {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transition:
+        transform 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+        opacity 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+        box-shadow 0.65s cubic-bezier(0.23, 1, 0.32, 1),
+        border-color 0.4s ease;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-[#030303] text-white selection:bg-violet-500/30 selection:text-white">
+  <!-- Toast Notification Banner (Replaces browser alert/confirm) -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-6 right-6 z-[120] flex flex-col gap-2 pointer-events-none"
+  ></div>
+
+  <!-- =====================================================================
+       PUBLIC WEBSITE VIEW
+  ====================================================================== -->
+  <div id="publicSiteView" class="min-h-screen w-full">
+    <!-- Fixed Glass Navigation Pill -->
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[720px]">
+      <nav
+        class="flex items-center justify-between rounded-full border border-white/10 px-4 py-2.5 sm:px-6"
+        style="
+          background-color: rgba(10, 10, 10, 0.72);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+        "
+      >
+        <a
+          href="#hero"
+          class="flex items-center gap-2.5 group"
+        >
+          <img
+            src="https://up26.in/wp-content/uploads/2026/12/Screenshot-2026-12-01-203637.png"
+            alt="UP26.in Logo"
+            onerror="this.style.display='none'"
+            class="h-8 w-8 rounded-full object-cover border border-white/15 transition-transform duration-300 group-hover:scale-110"
+          />
+          <span class="font-serif text-[26px] leading-none tracking-[-0.02em] text-white">
+            UP26.in
+          </span>
+        </a>
+
+        <div class="hidden sm:flex items-center gap-6">
+          <a
+            href="#web-demos"
+            class="text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-300 transition-colors hover:text-cyan-400"
+          >
+            Web Demos
+          </a>
+          <a
+            href="/pricing.html"
+            class="text-[11px] font-normal uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white"
+          >
+            Pricing
+          </a>
+          <a
+            href="#integration"
+            class="text-[11px] font-normal uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white"
+          >
+            Protocol
+          </a>
+          <a
+            href="#telemetry"
+            class="text-[11px] font-normal uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white"
+          >
+            Telemetry
+          </a>
+        </div>
+
+        <a
+          href="#web-demos"
+          class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-black transition-all duration-300 hover:bg-neutral-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
+        >
+          Explore Demos
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero Section — Centered TUBES CURSOR over 7-Color Rainbow 3D Tubes -->
+    <section
+      id="hero"
+      class="relative w-full h-screen min-h-[720px] overflow-hidden bg-[#030303] cursor-pointer"
+    >
+      <!-- Ambient Rainbow Radial Glow -->
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] rounded-full opacity-20 blur-[130px]"
+        style="
+          background: radial-gradient(
+            circle,
+            rgba(255, 214, 0, 0.28) 0%,
+            rgba(0, 229, 255, 0.22) 45%,
+            rgba(213, 0, 249, 0.2) 75%,
+            transparent 100%
+          );
+        "
+      ></div>
+
+      <!-- Interactive 3D Tubes Canvas -->
+      <canvas
+        id="tubesCanvas"
+        class="absolute inset-0 w-full h-full block opacity-0 transition-opacity duration-1000"
+        style="touch-action: none"
+      ></canvas>
+
+      <!-- Smooth bottom vignette into Vantablack -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-36"
+        style="background: linear-gradient(to bottom, transparent 0%, #030303 100%)"
+      ></div>
+
+      <!-- Centered Content Overlay -->
+      <div class="relative z-10 mx-auto flex h-full max-w-4xl flex-col items-center justify-center px-6 text-center select-none pointer-events-none">
+        <h1 class="animate-hero-title flex flex-col items-center justify-center uppercase text-white drop-shadow-[0_6px_32px_rgba(0,0,0,0.95)]">
+          <span class="font-sans text-[40px] sm:text-[66px] md:text-[84px] font-extrabold leading-[0.88] tracking-[-0.03em] text-white">WE BUILD WEBSITES</span>
+          <span class="font-sans text-[30px] sm:text-[48px] md:text-[62px] font-light leading-[1.08] tracking-[0.04em] text-white/95 mt-2">THAT BUILD YOUR BUSINESS.</span>
+        </h1>
+
+        <p class="animate-hero-sub mt-5 max-w-md font-sans text-xs sm:text-sm font-normal leading-relaxed text-white/90 drop-shadow-[0_2px_14px_rgba(0,0,0,0.98)]">
+          Move your cursor and experience the magic of interactive 3D light.
+        </p>
+
+        <div class="animate-hero-btn pointer-events-auto mt-6">
+          <a
+            href="#web-demos"
+            onclick="event.stopPropagation()"
+            class="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.12] px-6 py-2.5 text-xs sm:text-sm font-medium text-white backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-white/40 hover:bg-white/[0.2] hover:scale-[1.03] active:scale-[0.98]"
+          >
+            <span>Original Concept</span>
+            <i
+              data-lucide="external-link"
+              class="h-3.5 w-3.5 text-white/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+            ></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="px-4 sm:px-6 py-10"><div id="offerBanner"></div></section>
+    <!-- Full-Width Infinite Metrics Ticker -->
+    <section id="telemetry" aria-label="Live System Telemetry">
+      <div class="relative w-full h-[60px] overflow-hidden border-y border-white/5 bg-black/40 backdrop-blur-md flex items-center">
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#030303] to-transparent"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#030303] to-transparent"></div>
+        <div id="metricsTickerTrack" class="flex w-max animate-marquee"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         OUR WEB DEMO — CINEMATIC 3D CARD SLIDER SECTION
+    ==================================================================== -->
+    <section id="web-demos" class="relative mx-auto max-w-7xl px-4 sm:px-6 pt-28 pb-16 overflow-hidden">
+      <!-- Radial Ambient Backdrop Glow matching video reference -->
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[460px] w-[780px] rounded-full opacity-35 blur-[130px]"
+        style="
+          background: radial-gradient(
+            circle,
+            rgba(255, 23, 68, 0.32) 0%,
+            rgba(139, 92, 246, 0.25) 45%,
+            rgba(0, 229, 255, 0.2) 80%,
+            transparent 100%
+          );
+        "
+      ></div>
+
+      <!-- Section Header -->
+      <div class="relative z-10 mx-auto max-w-3xl text-center mb-10">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-cyan-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span>INTERACTIVE SHOWCASE</span>
+        </div>
+        <h2
+          id="demoSectionHeading"
+          class="font-serif text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-[-0.03em] text-white"
+        >
+          Our Web Demo
+        </h2>
+        <p
+          id="demoSectionSubheading"
+          class="mt-4 text-sm sm:text-base font-light text-neutral-400 max-w-xl mx-auto"
+        >
+          Explore our live production-ready websites. Click any card to inspect interactive video previews, features, and instant pricing.
+        </p>
+      </div>
+
+      <!-- Loading Skeleton State -->
+      <div id="demosLoadingState" class="relative z-10 flex flex-col items-center justify-center py-24">
+        <div class="h-10 w-10 rounded-full border-2 border-white/10 border-t-cyan-400 animate-spin mb-4"></div>
+        <p class="font-mono text-xs uppercase tracking-widest text-neutral-400">
+          Syncing live demos from Google Sheets...
+        </p>
+      </div>
+
+      <!-- Empty State (Shown when Google Sheets has 0 active demos) -->
+      <div
+        id="demosEmptyState"
+        class="hidden relative z-10 mx-auto max-w-lg rounded-3xl border border-white/10 bg-white/[0.02] p-10 text-center backdrop-blur-xl my-8"
+      >
+        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-400">
+          <i data-lucide="layers" class="h-6 w-6"></i>
+        </div>
+        <h3 class="font-serif text-3xl text-white mb-2">No Active Web Demos Yet</h3>
+        <p class="text-sm text-neutral-400 mb-6">
+          Connect via the Admin Dashboard in the footer to publish your first interactive website demo to Google Sheets.
+        </p>
+        <button
+          type="button"
+          onclick="openAdminPortal()"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-2.5 text-xs font-medium text-white hover:bg-white/20 transition-all cursor-pointer"
+        >
+          <i data-lucide="shield" class="h-3.5 w-3.5 text-cyan-400"></i>
+          <span>Open Admin Portal</span>
+        </button>
+      </div>
+
+      <!-- 3D Cinematic Carousel Stage -->
+      <div id="demosCarouselWrapper" class="hidden relative z-10">
+        <div
+          id="demo3DStage"
+          class="demo-stage relative mx-auto w-full h-[430px] sm:h-[490px] flex items-center justify-center overflow-visible"
+        >
+          <!-- Cards rendered dynamically via JS -->
+        </div>
+
+        <!-- Slider Controls & Pagination Dots -->
+        <div class="mt-6 flex items-center justify-center gap-5">
+          <button
+            type="button"
+            onclick="stepDemoCarousel(-1)"
+            aria-label="Previous demo"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white backdrop-blur-md transition-all hover:border-white/30 hover:bg-white/10 active:scale-95 cursor-pointer"
+          >
+            <i data-lucide="chevron-left" class="h-5 w-5"></i>
+          </button>
+
+          <div id="demoCarouselDots" class="flex items-center gap-2"></div>
+
+          <button
+            type="button"
+            onclick="stepDemoCarousel(1)"
+            aria-label="Next demo"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white backdrop-blur-md transition-all hover:border-white/30 hover:bg-white/10 active:scale-95 cursor-pointer"
+          >
+            <i data-lucide="chevron-right" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Column Feature Grid ("Engineered for extreme contrast...") -->
+    <section id="architecture" class="relative mx-auto max-w-7xl px-6 py-24 sm:py-32">
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[720px] rounded-full opacity-20 blur-[120px]"
+        style="background: rgba(139, 92, 246, 0.35)"
+      ></div>
+
+      <div class="mb-16 max-w-2xl">
+        <div class="mb-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-400">
+          <i data-lucide="refresh-cw" class="h-3 w-3"></i>
+          <span>CORE PRIMITIVES</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-[-0.03em] text-white">
+          Engineered for extreme contrast and kinetic precision.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="group relative rounded-3xl border border-white/[0.05] bg-white/[0.02] p-10 transition-all duration-500 hover:-translate-y-3 hover:border-violet-500/40 hover:bg-white/[0.04] hover:shadow-[0_0_24px_-8px_rgba(139,92,246,0.45)]">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <i data-lucide="cpu" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-serif text-[32px] leading-[1.1] tracking-[-0.02em] text-white mb-3">
+            Responsive Website Design
+          </h3>
+          <p class="text-sm leading-relaxed text-neutral-400 font-light">
+            Pixel-perfect layouts that look stunning on every phone, tablet and desktop screen.
+          </p>
+        </div>
+
+        <div class="group relative rounded-3xl border border-white/[0.05] bg-white/[0.02] p-10 transition-all duration-500 hover:-translate-y-3 hover:border-violet-500/40 hover:bg-white/[0.04] hover:shadow-[0_0_24px_-8px_rgba(139,92,246,0.45)]">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <i data-lucide="zap" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-serif text-[32px] leading-[1.1] tracking-[-0.02em] text-white mb-3">
+            3D Animations & UI
+          </h3>
+          <p class="text-sm leading-relaxed text-neutral-400 font-light">
+            Immersive 3D effects and smooth motion that make your brand unforgettable.
+          </p>
+        </div>
+
+        <div class="group relative rounded-3xl border border-white/[0.05] bg-white/[0.02] p-10 transition-all duration-500 hover:-translate-y-3 hover:border-violet-500/40 hover:bg-white/[0.04] hover:shadow-[0_0_24px_-8px_rgba(139,92,246,0.45)]">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <i data-lucide="shield-check" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-serif text-[32px] leading-[1.1] tracking-[-0.02em] text-white mb-3">
+            SEO & Google Ranking
+          </h3>
+          <p class="text-sm leading-relaxed text-neutral-400 font-light">
+            Search-optimized structure and setup to rank your business higher on Google.
+          </p>
+        </div>
+
+        <div class="group relative rounded-3xl border border-white/[0.05] bg-white/[0.02] p-10 transition-all duration-500 hover:-translate-y-3 hover:border-violet-500/40 hover:bg-white/[0.04] hover:shadow-[0_0_24px_-8px_rgba(139,92,246,0.45)]">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <i data-lucide="activity" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-serif text-[32px] leading-[1.1] tracking-[-0.02em] text-white mb-3">
+            Fast Performance
+          </h3>
+          <p class="text-sm leading-relaxed text-neutral-400 font-light">
+            Lightning-fast load times with optimized code, assets and caching.
+          </p>
+        </div>
+
+        <div class="group relative rounded-3xl border border-white/[0.05] bg-white/[0.02] p-10 transition-all duration-500 hover:-translate-y-3 hover:border-violet-500/40 hover:bg-white/[0.04] hover:shadow-[0_0_24px_-8px_rgba(139,92,246,0.45)]">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-500/10 text-violet-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <i data-lucide="git-branch" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-serif text-[32px] leading-[1.1] tracking-[-0.02em] text-white mb-3">
+            Secure Development
+          </h3>
+          <p class="text-sm leading-relaxed text-neutral-400 font-light">
+            SSL, secure forms and best practices that keep your site and customers safe.
+          </p>
+        </div>
+
+        <div class="group relative rounded-3xl border border-white/[0.05] bg-white/[0.02] p-10 transition-all duration-500 hover:-translate-y-3 hover:border-violet-500/40 hover:bg-white/[0.04] hover:shadow-[0_0_24px_-8px_rgba(139,92,246,0.45)]">
+          <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-400 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <i data-lucide="radio" class="h-5 w-5"></i>
+          </div>
+          <h3 class="font-serif text-[32px] leading-[1.1] tracking-[-0.02em] text-white mb-3">
+            Custom Functionality
+          </h3>
+          <p class="text-sm leading-relaxed text-neutral-400 font-light">
+            Payments, bookings, dashboards and integrations built exactly for your needs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code Integration Block Section -->
+    <section id="integration" class="relative mx-auto max-w-7xl px-6 pb-32">
+      <div class="mb-12 text-center">
+        <div class="mb-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-violet-400">
+          <i data-lucide="terminal" class="h-3.5 w-3.5"></i>
+          <span>DROP-IN INTEGRATION</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-6xl leading-[0.95] tracking-[-0.03em] text-white">
+          Deploy in three lines of declarative JSX.
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-sm sm:text-base font-light text-neutral-400">
+          Wrap any viewport surface in <code class="text-cyan-400 font-mono">TubesBackground</code> to inherit reactive 3D cursor lighting and Vantablack tokens immediately.
+        </p>
+      </div>
+
+      <div
+        class="mx-auto max-w-4xl overflow-hidden border border-white/10 bg-[#080808]/80 backdrop-blur-xl rounded-3xl"
+        style="box-shadow: 0 0 60px -20px rgba(139, 92, 246, 0.25)"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-4 bg-white/[0.02]">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="h-3 w-3 rounded-full bg-red-500/40 border border-red-400/20"></span>
+              <span class="h-3 w-3 rounded-full bg-amber-500/40 border border-amber-400/20"></span>
+              <span class="h-3 w-3 rounded-full bg-emerald-500/40 border border-emerald-400/20"></span>
+            </div>
+            <div class="flex items-center gap-2 pl-2">
+              <button type="button" data-ltab="html" onclick="liveTab('html')" class="ltab rounded-lg px-3 py-1 font-mono text-xs text-neutral-500 border border-transparent cursor-pointer">index.html</button><button type="button" data-ltab="css" onclick="liveTab('css')" class="ltab rounded-lg px-3 py-1 font-mono text-xs text-neutral-500 border border-transparent cursor-pointer">style.css</button><button type="button" data-ltab="react" onclick="liveTab('react')" class="ltab rounded-lg px-3 py-1 font-mono text-xs text-neutral-500 border border-transparent cursor-pointer">App.jsx</button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="liveCopy()"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-300 transition-colors hover:border-violet-500/40 hover:text-white cursor-pointer"
+          >
+            <i data-lucide="copy" class="h-3.5 w-3.5 text-neutral-400"></i>
+            <span id="copyCodeLabel">Copy</span>
+          </button>
+        </div>
+
+        <pre
+          id="liveCode"
+          class="overflow-x-auto p-6 sm:p-8 font-mono text-xs sm:text-sm leading-7 text-neutral-200"
+        ></pre>
+      </div>
+    </section>
+
+    <!-- Footer with ADMIN Tab -->
+    <footer class="border-t border-white/5 bg-[#050505]">
+      <div class="mx-auto max-w-7xl px-6 py-20">
+        <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <img
+                src="https://up26.in/wp-content/uploads/2026/12/Screenshot-2026-12-01-203637.png"
+                alt="UP26.in Logo"
+                onerror="this.style.display='none'"
+                class="h-10 w-10 rounded-full object-cover border border-white/15"
+              />
+              <span class="font-serif text-4xl tracking-[-0.02em] text-white">
+                UP26.in
+              </span>
+            </div>
+            <p class="max-w-xs text-xs leading-relaxed text-neutral-500">
+              Next-generation web development agency combining Vantablack depth, reactive WebGL shaders, and live Google Sheets web demo management.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="mb-5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+              Foundation
+            </h4>
+            <ul class="space-y-3 text-xs text-neutral-500">
+              <li><a href="#hero" class="transition-colors hover:text-white">Best Website Developers</a></li>
+              <li><a href="#web-demos" class="transition-colors hover:text-white">Our Web Demo</a></li>
+              <li><a href="#architecture" class="transition-colors hover:text-white">Editorial Typography</a></li>
+              <li><a href="#telemetry" class="transition-colors hover:text-white">Live Telemetry</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="mb-5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+              Components
+            </h4>
+            <ul class="space-y-3 text-xs text-neutral-500">
+              <li><a href="#web-demos" class="transition-colors hover:text-white">3D Demo Slider</a></li>
+              <li><a href="#hero" class="transition-colors hover:text-white">Glass Pill Button</a></li>
+              <li><a href="#integration" class="transition-colors hover:text-white">IDE Syntax Window</a></li>
+              <li><a href="#web-demos" class="transition-colors hover:text-white">WhatsApp Automation</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="mb-5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+              Control Center
+            </h4>
+            <ul class="space-y-3 text-xs text-neutral-500">
+              <li><a href="#web-demos" class="transition-colors hover:text-white">Showcase Gallery</a></li>
+              <li><a href="#integration" class="transition-colors hover:text-white">Apps Script API</a></li>
+              <li>
+                <button
+                  type="button"
+                  onclick="openAdminPortal()"
+                  class="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-violet-300 transition-all hover:border-violet-400 hover:bg-violet-500/20 hover:text-white cursor-pointer"
+                >
+                  <i data-lucide="lock" class="h-3 w-3"></i>
+                  <span>ADMIN</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/5 pt-8">
+          <p class="font-mono text-[11px] text-neutral-500">
+            © <span id="copyrightYear"></span> UP26.in. All rights reserved.
+          </p>
+
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="openAdminPortal()"
+              class="font-mono text-[11px] uppercase tracking-widest text-neutral-400 hover:text-cyan-400 transition-colors cursor-pointer"
+            >
+              ADMIN
+            </button>
+            <span class="text-white/10">•</span>
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3.5 py-1.5">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+              <span class="font-mono text-[11px] font-medium tracking-wider text-emerald-400">
+                All Systems Operational
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       DEMO DETAILS MODAL (Autoplay Muted Video, Features, Pricing, WhatsApp)
+  ====================================================================== -->
+  <div
+    id="demoDetailsModal"
+    class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-xl"
+    onclick="if (event.target === this) closeDemoModal()"
+  >
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#09090b] shadow-[0_0_80px_rgba(139,92,246,0.3)]">
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="closeDemoModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-md transition-colors hover:bg-white/20 cursor-pointer"
+      >
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <!-- Media Preview Area (Autoplay Muted Video or High-Res Image Fallback) -->
+      <div id="modalMediaContainer" class="relative w-full aspect-video bg-black overflow-hidden border-b border-white/10">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Details & Actions -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span
+              id="modalDemoCategory"
+              class="inline-block rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-cyan-300 mb-3"
+            ></span>
+            <h3 id="modalDemoName" class="font-serif text-3xl sm:text-5xl text-white"></h3>
+          </div>
+
+          <div class="text-left sm:text-right">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+              Starting Price
+            </span>
+            <span id="modalDemoPrice" class="font-sans text-2xl sm:text-3xl font-bold text-emerald-400"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 py-6">
+          <div class="md:col-span-3 space-y-4">
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-neutral-400">
+              Overview & Architecture
+            </h4>
+            <p id="modalDemoDescription" class="text-sm leading-relaxed text-neutral-300 font-light"></p>
+
+            <div id="modalLiveUrlWrapper" class="pt-2 hidden">
+              <a
+                id="modalLiveUrlLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-xs font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+              >
+                <span>Open Live Website Preview</span>
+                <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-2 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+            <h4 class="font-mono text-[11px] uppercase tracking-widest text-violet-400 mb-3">
+              Included Features
+            </h4>
+            <ul id="modalDemoFeaturesList" class="space-y-2.5 text-xs text-neutral-300"></ul>
+          </div>
+        </div>
+
+        <!-- WhatsApp Enquiry CTA -->
+        <div class="mt-2 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.07] p-5">
+          <div>
+            <p class="text-sm font-semibold text-white">Want a website like this?</p>
+            <p class="text-xs text-neutral-400">
+              Send pre-filled demo specs, pricing & features directly via WhatsApp.
+            </p>
+          </div>
+          <a
+            id="modalWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-black shadow-[0_0_25px_rgba(16,185,129,0.4)] transition-all hover:bg-emerald-400 hover:scale-[1.02]"
+          >
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <span>Enquire on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ADMIN LOGIN VIEW (Server-side authenticated via Code.gs)
+  ====================================================================== -->
+  <div
+    id="adminLoginView"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#030303]/95 p-4 backdrop-blur-2xl"
+  >
+    <div class="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#0a0a0c] p-8 sm:p-10 shadow-[0_0_70px_rgba(139,92,246,0.25)]">
+      <button
+        type="button"
+        onclick="closeAdminLogin()"
+        class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-400 hover:text-white cursor-pointer"
+      >
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+
+      <div class="mb-6 flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-500/30 bg-violet-500/15 text-violet-400">
+          <i data-lucide="shield-check" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-400">
+            SECURE ACCESS
+          </span>
+          <h2 class="font-serif text-3xl text-white leading-none">Admin Login</h2>
+        </div>
+      </div>
+
+      <p class="text-xs text-neutral-400 mb-6">
+        Credentials are verified securely on Google Apps Script servers.
+      </p>
+
+      <div
+        id="adminLoginError"
+        class="hidden mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+      ></div>
+
+      <form id="adminLoginForm" onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-2">
+            Admin Username
+          </label>
+          <input
+            type="text"
+            id="adminUsernameInput"
+            required
+            autocomplete="username"
+            placeholder="Enter admin username"
+            class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-neutral-600 focus:border-violet-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-2">
+            Password
+          </label>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••••"
+            class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-neutral-600 focus:border-violet-500 focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="adminLoginSubmitBtn"
+          class="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-white py-3.5 text-sm font-semibold text-black transition-all hover:bg-neutral-200 cursor-pointer"
+        >
+          <span>Authenticate & Open Dashboard</span>
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ADMIN DASHBOARD VIEW (Full CRUD, Previews, Order, Settings, Logs)
+  ====================================================================== -->
+  <div id="adminDashboardView" class="hidden min-h-screen w-full bg-[#030303] text-white">
+    <!-- Top Admin Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070709]/90 backdrop-blur-xl">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="https://up26.in/wp-content/uploads/2026/12/Screenshot-2026-12-01-203637.png"
+            alt="UP26.in Logo"
+            onerror="this.style.display='none'"
+            class="h-7 w-7 rounded-full object-cover border border-white/15"
+          />
+          <span class="font-serif text-2xl text-white">UP26.in Admin</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-cyan-400">
+            Google Sheets Live
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="refreshAdminDashboard()"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-neutral-300 hover:bg-white/10 cursor-pointer"
+          >
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+            <span>Sync Sheets</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="returnToPublicSite()"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs text-white hover:bg-white/10 cursor-pointer"
+          >
+            <i data-lucide="globe" class="h-3.5 w-3.5 text-cyan-400"></i>
+            <span>View Public Site</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="handleAdminLogout()"
+            class="inline-flex items-center gap-1.5 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-300 hover:bg-red-500/20 cursor-pointer"
+          >
+            <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 py-10 space-y-10">
+      <!-- Dashboard Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+            Total Web Demos
+          </span>
+          <p id="statTotalDemos" class="mt-2 font-serif text-4xl text-white">0</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+            Active on Website
+          </span>
+          <p id="statActiveDemos" class="mt-2 font-serif text-4xl text-emerald-400">0</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+            Recent Admin Events
+          </span>
+          <p id="statLogsCount" class="mt-2 font-serif text-4xl text-violet-400">0</p>
+        </div>
+      </div>
+
+      <!-- Create / Edit Demo Form + Live Media Previews -->
+      <section class="rounded-3xl border border-white/10 bg-[#08080b] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-violet-400">
+              WEBDEMOS SHEET MANAGER
+            </span>
+            <h2 id="demoFormTitle" class="font-serif text-3xl text-white">
+              Add New Web Demo
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="prefillLastSavedDetails()"
+              class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-300 hover:bg-cyan-500/20 hover:text-white transition-all cursor-pointer"
+            >
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              <span>Prefill Last Details</span>
+            </button>
+            <button
+              type="button"
+              id="cancelEditDemoBtn"
+              onclick="resetDemoForm()"
+              class="hidden rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs text-neutral-300 hover:bg-white/10 cursor-pointer"
+            >
+              Cancel Edit
+            </button>
+          </div>
+        </div>
+
+        <form id="adminDemoForm" onsubmit="handleSaveDemoSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <input type="hidden" id="demoFieldId" value="" />
+
+          <!-- Form Inputs (7 Cols) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Website Name *
+              </label>
+              <input
+                type="text"
+                id="demoFieldName"
+                required
+                placeholder="e.g. Nova AI SaaS Platform"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Category *
+              </label>
+              <input
+                type="text"
+                id="demoFieldCategory"
+                required
+                placeholder="e.g. E-Commerce / SaaS / Portfolio"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Starting Price *
+              </label>
+              <input
+                type="text"
+                id="demoFieldPrice"
+                required
+                placeholder="e.g. ₹14,999 or $299"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                WhatsApp Number
+              </label>
+              <input
+                type="text"
+                id="demoFieldWhatsapp"
+                placeholder="e.g. 919876543210 (with country code)"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                  Live Website URL (Auto-captures screenshot if Image URL is blank)
+                </label>
+                <button
+                  type="button"
+                  onclick="generateScreenshotFromWebsiteUrl(true)"
+                  class="font-mono text-[10px] uppercase tracking-wider text-cyan-400 hover:text-cyan-300 cursor-pointer"
+                >
+                  Capture Photo from Link ↗
+                </button>
+              </div>
+              <input
+                type="url"
+                id="demoFieldWebsiteUrl"
+                oninput="handleWebsiteUrlAutoPhoto()"
+                placeholder="https://example.com"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                  Image URL * (Card Cover or Auto-Generated)
+                </label>
+                <label
+                  for="demoImageFileInput"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-violet-500/35 bg-violet-500/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-violet-200 hover:bg-violet-500/25 cursor-pointer"
+                >
+                  <i data-lucide="upload" class="h-3 w-3"></i>
+                  <span id="imageUploadLabel">Choose Photo from Files</span>
+                </label>
+                <input
+                  type="file"
+                  id="demoImageFileInput"
+                  accept="image/*"
+                  class="hidden"
+                  onchange="handleMediaFileUpload(event, 'image')"
+                />
+              </div>
+              <input
+                type="url"
+                id="demoFieldImageUrl"
+                required
+                oninput="manualImageOverride = true; updateAdminMediaPreviews()"
+                placeholder="https://... or choose photo from files"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                  Video URL (YouTube / Instagram / MP4 / Drive)
+                </label>
+                <label
+                  for="demoVideoFileInput"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/15 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-200 hover:bg-cyan-500/25 cursor-pointer"
+                >
+                  <i data-lucide="video" class="h-3 w-3"></i>
+                  <span id="videoUploadLabel">Choose Video from Files</span>
+                </label>
+                <input
+                  type="file"
+                  id="demoVideoFileInput"
+                  accept="video/*"
+                  class="hidden"
+                  onchange="handleMediaFileUpload(event, 'video')"
+                />
+              </div>
+              <input
+                type="url"
+                id="demoFieldVideoUrl"
+                oninput="updateAdminMediaPreviews()"
+                placeholder="https://youtube.com/... or choose video from files"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Status
+              </label>
+              <select
+                id="demoFieldStatus"
+                class="w-full rounded-xl border border-white/10 bg-[#121216] px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              >
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Display Order
+              </label>
+              <input
+                type="number"
+                id="demoFieldOrder"
+                min="1"
+                value="1"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Description *
+              </label>
+              <textarea
+                id="demoFieldDescription"
+                rows="2"
+                required
+                placeholder="Describe the website design, performance, and business value..."
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Features (Comma or newline separated)
+              </label>
+              <textarea
+                id="demoFieldFeatures"
+                rows="2"
+                placeholder="Responsive Design, SEO Optimized, Admin CMS, Payment Gateway"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button
+                type="submit"
+                id="saveDemoSubmitBtn"
+                class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-black transition-all hover:bg-neutral-200 cursor-pointer"
+              >
+                <i data-lucide="save" class="h-4 w-4"></i>
+                <span id="saveDemoBtnText">Save Demo to Google Sheets</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Image & Video Preview Panel (5 Cols) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl border border-white/10 bg-black/60 p-4">
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-cyan-400 mb-2">
+                Card Cover Image Preview
+              </span>
+              <div
+                id="adminImagePreviewBox"
+                class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] flex items-center justify-center text-xs text-neutral-500"
+              >
+                Enter Image URL to preview
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-black/60 p-4">
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-violet-400 mb-2">
+                Modal Video Preview
+              </span>
+              <div
+                id="adminVideoPreviewBox"
+                class="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] flex items-center justify-center text-xs text-neutral-500"
+              >
+                Enter Video URL to preview
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Existing Demos Management Table (Edit, Delete, Activate/Deactivate, Reorder) -->
+      <section class="rounded-3xl border border-white/10 bg-[#08080b] p-6 sm:p-8">
+        <div class="mb-6">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">
+            LIVE GOOGLE SHEETS RECORDS
+          </span>
+          <h2 class="font-serif text-3xl text-white">Manage Demo Cards & Display Order</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                <th class="py-3 px-3">Order</th>
+                <th class="py-3 px-3">Preview</th>
+                <th class="py-3 px-3">Website Name</th>
+                <th class="py-3 px-3">Category</th>
+                <th class="py-3 px-3">Price</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminDemosTableBody" class="divide-y divide-white/5 text-sm">
+              <tr>
+                <td colspan="7" class="py-8 text-center text-neutral-500 text-xs">
+                  No demos stored in Google Sheets yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings Sheet & AdminLogs Sheet Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Settings Sheet Editor -->
+        <section class="lg:col-span-5 rounded-3xl border border-white/10 bg-[#08080b] p-6 sm:p-8">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">
+            SETTINGS SHEET
+          </span>
+          <h2 class="font-serif text-3xl text-white mb-5">Website & WhatsApp Settings</h2>
+
+          <form onsubmit="handleSaveSettingsSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Default WhatsApp Number (Fallback)
+              </label>
+              <input
+                type="text"
+                id="settingDefaultWhatsapp"
+                placeholder="e.g. 919876543210"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Demo Section Heading
+              </label>
+              <input
+                type="text"
+                id="settingSectionTitle"
+                placeholder="Our Web Demo"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase tracking-widest text-neutral-400 mb-1.5">
+                Demo Section Subtitle
+              </label>
+              <textarea
+                id="settingSectionSubtitle"
+                rows="2"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-semibold text-black hover:bg-emerald-400 transition-colors cursor-pointer"
+            >
+              <i data-lucide="check-circle" class="h-4 w-4"></i>
+              <span>Update Settings Sheet</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- AdminLogs Sheet Audit Viewer -->
+        <section class="lg:col-span-7 rounded-3xl border border-white/10 bg-[#08080b] p-6 sm:p-8">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-violet-400">
+            ADMINLOGS SHEET
+          </span>
+          <h2 class="font-serif text-3xl text-white mb-5">Activity Audit Trail</h2>
+
+          <div class="max-h-[320px] overflow-y-auto space-y-2.5 pr-1" id="adminLogsList">
+            <p class="text-xs text-neutral-500">No admin logs recorded yet.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       3D TUBES CURSOR INITIALIZATION (7-Color Neon Rainbow Palette)
+  ====================================================================== -->
+  <script type="module">
+    const RAINBOW_NEON_COLORS = [
+      '#FF1744', // Neon Red
+      '#FF6D00', // Neon Orange
+      '#FFD600', // Neon Yellow
+      '#76FF03', // Neon Green
+      '#00E5FF', // Neon Cyan
+      '#2979FF', // Neon Blue
+      '#D500F9', // Neon Purple/Pink
+    ];
+
+    function pickRainbowSubset(count) {
+      return [...RAINBOW_NEON_COLORS].sort(() => Math.random() - 0.5).slice(0, count);
+    }
+
+    async function bootTubesCursor() {
+      const canvas = document.getElementById('tubesCanvas');
+      const heroSection = document.getElementById('hero');
+      if (!canvas || !heroSection) return;
+
+      try {
+        const mod = await import(
+          'https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js'
+        );
+        const TubesCursor = mod.default;
+
+        const app = TubesCursor(canvas, {
+          tubes: {
+            colors: ['#FF1744', '#FFD600', '#76FF03', '#00E5FF', '#D500F9'],
+            lights: {
+              intensity: 240,
+              colors: ['#FF6D00', '#00E5FF', '#76FF03', '#D500F9'],
+            },
+          },
+        });
+
+        requestAnimationFrame(() => {
+          canvas.classList.remove('opacity-0');
+          canvas.classList.add('opacity-100');
+        });
+
+        heroSection.addEventListener('click', () => {
+          if (app && app.tubes) {
+            if (typeof app.tubes.setColors === 'function') {
+              app.tubes.setColors(pickRainbowSubset(5));
+            }
+            if (typeof app.tubes.setLightsColors === 'function') {
+              app.tubes.setLightsColors(pickRainbowSubset(4));
+            }
+          }
+        });
+      } catch (err) {
+        console.error('3D TubesCursor initialization error:', err);
+      }
+    }
+
+    bootTubesCursor();
+  </script>
+
+  <!-- =====================================================================
+       APPLICATION CONTROLLER & GOOGLE APPS SCRIPT RPC BRIDGE
+  ====================================================================== -->
+  <script>
+    const GAS_WEB_APP_URL =
+      'https://script.google.com/macros/s/AKfycbyr5wj4zaL7si_2fXy8AjZjpNi8_izU3g4XlWRjxh-1stsgG5Wl4jVwuCikOuqxd6rz/exec';
+
+    let publicDemos = [];
+    let siteSettings = {};
+    let activeSlideIndex = 0;
+    let carouselAutoTimer = null;
+    let adminSessionToken = sessionStorage.getItem('synapse_admin_token') || '';
+    let adminDemosCache = [];
+    let currentCodeTab = 'tsx';
+    let manualImageOverride = false;
+    const LAST_DEMO_STORAGE_KEY = 'synapse_last_saved_demo_details';
+
+    const CODE_SNIPPETS = {
+      tsx: [
+        "// Initialize Synapse Neural Canvas & Design Tokens",
+        "import { SynapseProvider, TubesBackground } from '@synapse-ui/core';",
+        "",
+        "export const NeuralHero = () => {",
+        "  const rainbow = ['#FF1744', '#FFD600', '#00E5FF', '#D500F9'];",
+        "",
+        "  return (",
+        '    <SynapseProvider theme="vantablack">',
+        "      <TubesBackground palette={rainbow} enableClickInteraction />",
+        "    </SynapseProvider>",
+        "  );",
+        "};",
+      ].join('\n'),
+      css: [
+        "/* Vantablack Foundation & Glassmorphism Surface Tokens */",
+        ":root {",
+        "  --synapse-bg: #030303;",
+        "  --synapse-glass: rgba(10, 10, 10, 0.72);",
+        "  --synapse-ease: cubic-bezier(0.23, 1, 0.32, 1);",
+        "}",
+      ].join('\n'),
+    };
+
+    const TELEMETRY_ITEMS = [
+      { label: 'LATENCY', value: '0.42ms', accent: 'text-cyan-400' },
+      { label: 'NEURAL THROUGHPUT', value: '14.8 TB/S', accent: 'text-white' },
+      { label: 'UPTIME SLA', value: '99.999%', accent: 'text-emerald-400' },
+      { label: 'WEBGL SHADER FPS', value: '120 HZ', accent: 'text-violet-400' },
+      { label: 'ACTIVE NODES', value: '48,290', accent: 'text-white' },
+      { label: 'SHEETS SYNC', value: 'REAL-TIME', accent: 'text-cyan-400' },
+    ];
+
+    /**
+     * Unified RPC caller:
+     * Uses google.script.run inside GAS iframe, or fetch(GAS_WEB_APP_URL) externally.
+     */
+    function callBackend(action, args = []) {
+      return new Promise((resolve, reject) => {
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject)[action](...args);
+          return;
+        }
+
+        fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'cors',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: action, args: args }),
+        })
+          .then(async (res) => {
+            const text = await res.text();
+            try {
+              return JSON.parse(text);
+            } catch (parseErr) {
+              throw new Error(
+                'Apps Script returned non-JSON. Ensure Web App is deployed with "Who has access: Anyone" and updated to the latest version.'
+              );
+            }
+          })
+          .then(resolve)
+          .catch(reject);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const el = document.createElement('div');
+      el.className = [
+        'pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-xl transition-all duration-300',
+        isError
+          ? 'border-red-500/40 bg-red-950/90 text-red-200'
+          : 'border-white/15 bg-[#0c0c10]/95 text-white',
+      ].join(' ');
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('copyrightYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      renderMetricsTicker();
+      switchCodeTab('tsx');
+      initCarouselGestures();
+      loadPublicWebDemos();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    /* ---------------------------------------------------------------------
+       Metrics Ticker & IDE Code Tabs
+    --------------------------------------------------------------------- */
+    function renderMetricsTicker() {
+      const track = document.getElementById('metricsTickerTrack');
+      if (!track) return;
+
+      const repeated = [...TELEMETRY_ITEMS, ...TELEMETRY_ITEMS, ...TELEMETRY_ITEMS];
+      track.innerHTML = repeated
+        .map(
+          (item) => `
+          <div class="flex items-center gap-3 px-8 border-r border-white/5">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+              ${escapeHtml(item.label)}
+            </span>
+            <span class="font-mono text-base font-medium ${item.accent}">
+              ${escapeHtml(item.value)}
+            </span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function switchCodeTab(tab) {
+      currentCodeTab = tab;
+      const codeEl = (document.getElementById('codeSnippetDisplay')||document.createElement('pre'));
+      const tsxBtn = (document.getElementById('tabTsxBtn')||document.createElement('b'));
+      const cssBtn = (document.getElementById('tabCssBtn')||document.createElement('b'));
+
+      if (codeEl) codeEl.textContent = CODE_SNIPPETS[tab] || '';
+      if (tsxBtn && cssBtn) {
+        if (tab === 'tsx') {
+          tsxBtn.className =
+            'rounded-lg px-3 py-1 font-mono text-xs bg-white/10 text-white border border-white/10 cursor-pointer';
+          cssBtn.className =
+            'rounded-lg px-3 py-1 font-mono text-xs text-neutral-500 hover:text-neutral-300 cursor-pointer';
+        } else {
+          cssBtn.className =
+            'rounded-lg px-3 py-1 font-mono text-xs bg-white/10 text-white border border-white/10 cursor-pointer';
+          tsxBtn.className =
+            'rounded-lg px-3 py-1 font-mono text-xs text-neutral-500 hover:text-neutral-300 cursor-pointer';
+        }
+      }
+    }
+
+    function copyActiveCodeSnippet() {
+      const text = CODE_SNIPPETS[currentCodeTab] || '';
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copyCodeLabel');
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(() => {
+            label.textContent = 'Copy';
+          }, 2000);
+        }
+      } catch (err) {
+        showToast('Unable to copy code', true);
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /* ---------------------------------------------------------------------
+       1. Fetch & Render "Our Web Demo" 3D Cinematic Card Slider
+    --------------------------------------------------------------------- */
+    function loadPublicWebDemos() {
+      callBackend('getPublicWebDemos', [])
+        .then((res) => {
+          document.getElementById('demosLoadingState').classList.add('hidden');
+          if (!res || !res.success) {
+            showToast(res?.message || 'Unable to load demos', true);
+            document.getElementById('demosEmptyState').classList.remove('hidden');
+            if (window.lucide) window.lucide.createIcons();
+            return;
+          }
+
+          siteSettings = res.settings || {};
+          if (siteSettings.sectionTitle) {
+            document.getElementById('demoSectionHeading').textContent = siteSettings.sectionTitle;
+          }
+          if (siteSettings.sectionSubtitle) {
+            document.getElementById('demoSectionSubheading').textContent = siteSettings.sectionSubtitle;
+          }
+
+          publicDemos = res.demos || [];
+          if (publicDemos.length === 0) {
+            document.getElementById('demosEmptyState').classList.remove('hidden');
+            document.getElementById('demosCarouselWrapper').classList.add('hidden');
+          } else {
+            document.getElementById('demosEmptyState').classList.add('hidden');
+            document.getElementById('demosCarouselWrapper').classList.remove('hidden');
+            activeSlideIndex = 0;
+            render3DDemoCards();
+            startCarouselAutoplay();
+          }
+          if (window.lucide) window.lucide.createIcons();
+        })
+        .catch((err) => {
+          document.getElementById('demosLoadingState').classList.add('hidden');
+          document.getElementById('demosEmptyState').classList.remove('hidden');
+          showToast('Google Sheets connection error: ' + err.message, true);
+          if (window.lucide) window.lucide.createIcons();
+        });
+    }
+
+    function getCircularOffset(index, active, total) {
+      if (total <= 1) return 0;
+      let diff = index - active;
+      const half = Math.floor(total / 2);
+      if (diff > half) diff -= total;
+      if (diff < -half) diff += total;
+      return diff;
+    }
+
+    function render3DDemoCards() {
+      const stage = document.getElementById('demo3DStage');
+      const dotsContainer = document.getElementById('demoCarouselDots');
+      if (!stage || !dotsContainer) return;
+
+      const total = publicDemos.length;
+      const isMobile = window.innerWidth < 640;
+      const spacingX = isMobile ? 165 : 275;
+
+      stage.innerHTML = publicDemos
+        .map((demo, idx) => {
+          const offset = getCircularOffset(idx, activeSlideIndex, total);
+          const absOffset = Math.abs(offset);
+          const isCenter = offset === 0;
+          const isVisible = absOffset <= 2;
+
+          const translateX = offset * spacingX;
+          const translateZ = isCenter ? 60 : -absOffset * 130;
+          const scale = isCenter ? 1 : Math.max(0.68, 0.86 - absOffset * 0.11);
+          const rotateY = offset * -14;
+          const opacity = !isVisible ? 0 : isCenter ? 1 : Math.max(0.32, 0.82 - absOffset * 0.25);
+          const zIndex = 30 - absOffset;
+
+          const fallbackImg =
+            'https://placehold.co/600x800/0b0b10/ffffff?text=' +
+            encodeURIComponent(demo.name || 'Web Demo');
+
+          return `
+            <article
+              onclick="handleDemoCardClick(${idx})"
+              style="
+                transform: translate3d(calc(-50% + ${translateX}px), -50%, ${translateZ}px) scale(${scale}) rotateY(${rotateY}deg);
+                opacity: ${opacity};
+                z-index: ${zIndex};
+                pointer-events: ${isVisible ? 'auto' : 'none'};
+              "
+              class="demo-card-3d group w-[250px] sm:w-[300px] h-[370px] sm:h-[430px] rounded-3xl overflow-hidden border ${
+                isCenter
+                  ? 'border-white/30 shadow-[0_25px_70px_-10px_rgba(255,23,68,0.45),0_0_40px_rgba(0,229,255,0.25)]'
+                  : 'border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.85)]'
+              } bg-[#0b0b0f] cursor-pointer"
+            >
+              <img
+                src="${escapeHtml(demo.imageUrl || fallbackImg)}"
+                alt="${escapeHtml(demo.name)}"
+                onerror="this.onerror=null;this.src='${fallbackImg}'"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+
+              <!-- Dark Cinematic Gradient Overlay -->
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.15) 45%, rgba(3,3,5,0.96) 100%)"
+              ></div>
+
+              <!-- Top Badges: Category & Starting Price -->
+              <div class="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
+                <span class="rounded-full border border-white/15 bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md">
+                  ${escapeHtml(demo.category || 'Web App')}
+                </span>
+                <span class="rounded-full border border-emerald-400/30 bg-black/70 px-3 py-1 font-sans text-xs font-bold text-emerald-400 backdrop-blur-md">
+                  ${escapeHtml(demo.startingPrice || 'Custom')}
+                </span>
+              </div>
+
+              <!-- Bottom Title & Action Hint -->
+              <div class="absolute bottom-5 inset-x-5 text-left">
+                <h3 class="font-serif text-2xl sm:text-3xl leading-tight text-white drop-shadow">
+                  ${escapeHtml(demo.name)}
+                </h3>
+                <div class="mt-2 flex items-center justify-between text-[11px] text-neutral-300">
+                  <span class="truncate max-w-[175px]">${escapeHtml(demo.description || '')}</span>
+                  <span class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-cyan-400">
+                    Preview <i data-lucide="play" class="h-3 w-3"></i>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      dotsContainer.innerHTML = publicDemos
+        .map(
+          (_, idx) => `
+          <button
+            type="button"
+            onclick="goToDemoSlide(${idx})"
+            aria-label="Go to slide ${idx + 1}"
+            class="h-2 rounded-full transition-all duration-300 cursor-pointer ${
+              idx === activeSlideIndex ? 'w-7 bg-cyan-400' : 'w-2 bg-white/25 hover:bg-white/50'
+            }"
+          ></button>
+        `
+        )
+        .join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleDemoCardClick(index) {
+      if (index !== activeSlideIndex) {
+        goToDemoSlide(index);
+        return;
+      }
+      openDemoDetailsModal(publicDemos[index]);
+    }
+
+    function stepDemoCarousel(delta) {
+      if (publicDemos.length === 0) return;
+      activeSlideIndex = (activeSlideIndex + delta + publicDemos.length) % publicDemos.length;
+      render3DDemoCards();
+      restartCarouselAutoplay();
+    }
+
+    function goToDemoSlide(index) {
+      if (publicDemos.length === 0) return;
+      activeSlideIndex = index;
+      render3DDemoCards();
+      restartCarouselAutoplay();
+    }
+
+    function startCarouselAutoplay() {
+      stopCarouselAutoplay();
+      if (publicDemos.length <= 1) return;
+      carouselAutoTimer = setInterval(() => {
+        activeSlideIndex = (activeSlideIndex + 1) % publicDemos.length;
+        render3DDemoCards();
+      }, 4200);
+    }
+
+    function stopCarouselAutoplay() {
+      if (carouselAutoTimer) {
+        clearInterval(carouselAutoTimer);
+        carouselAutoTimer = null;
+      }
+    }
+
+    function restartCarouselAutoplay() {
+      startCarouselAutoplay();
+    }
+
+    function initCarouselGestures() {
+      const stage = document.getElementById('demo3DStage');
+      if (!stage) return;
+
+      let touchStartX = 0;
+      stage.addEventListener('mouseenter', stopCarouselAutoplay);
+      stage.addEventListener('mouseleave', startCarouselAutoplay);
+
+      stage.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+          stopCarouselAutoplay();
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        'touchend',
+        (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            stepDemoCarousel(dx < 0 ? 1 : -1);
+          } else {
+            startCarouselAutoplay();
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', () => {
+        if (publicDemos.length > 0) render3DDemoCards();
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+       2. Demo Details Modal + Pre-Filled WhatsApp Enquiry
+    --------------------------------------------------------------------- */
+    function resolveEmbedMedia(url) {
+      if (!url) return null;
+      const cleanUrl = url.trim();
+
+      // 1. YouTube (watch, shorts, youtu.be, embed, live) - resolves Error 153 inside GAS & web iframes
+      const ytMatch = cleanUrl.match(
+        /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+      );
+      if (ytMatch && ytMatch[1]) {
+        const videoId = ytMatch[1];
+        const safeOrigin =
+          window.location && window.location.origin && window.location.origin !== 'null'
+            ? `&origin=${encodeURIComponent(window.location.origin)}`
+            : '';
+        return {
+          type: 'youtube',
+          videoId: videoId,
+          thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+          embedUrl: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1${safeOrigin}`,
+          originalUrl: `https://www.youtube.com/watch?v=${videoId}`,
+        };
+      }
+
+      // 2. Instagram (Reel, Post, TV)
+      const igMatch = cleanUrl.match(
+        /instagram\.com\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i
+      );
+      if (igMatch && igMatch[1]) {
+        const shortcode = igMatch[1];
+        return {
+          type: 'instagram',
+          embedUrl: `https://www.instagram.com/p/${shortcode}/embed/captioned/`,
+          originalUrl: cleanUrl,
+        };
+      }
+
+      // 3. Google Drive Video (Direct HTML5 stream + iframe fallback)
+      const driveMatch = cleanUrl.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return {
+          type: 'drive',
+          fileId: driveMatch[1],
+          directStreamUrl: `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`,
+          embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+          originalUrl: cleanUrl,
+        };
+      }
+
+      // 4. Vimeo
+      const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch && vimeoMatch[1]) {
+        return {
+          type: 'vimeo',
+          embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&muted=1&loop=1`,
+          originalUrl: cleanUrl,
+        };
+      }
+
+      return null;
+    }
+
+    function activateYoutubePlayer(wrapperId, embedUrl, title) {
+      const box = document.getElementById(wrapperId);
+      if (!box) return;
+      box.innerHTML = `
+        <iframe
+          src="${escapeHtml(embedUrl)}"
+          title="${escapeHtml(title || 'YouTube Video')}"
+          class="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+
+    function buildMediaPlayerHtml(videoUrl, posterUrl, title) {
+      const fallbackImg =
+        'https://placehold.co/1200x675/0b0b10/ffffff?text=' +
+        encodeURIComponent(title || 'Web Demo');
+      const trimmedVideo = (videoUrl || '').trim();
+      const embedInfo = resolveEmbedMedia(trimmedVideo);
+
+      if (embedInfo && embedInfo.type === 'youtube') {
+        const playerBoxId = 'ytPlayer_' + Math.random().toString(36).slice(2, 9);
+        return `
+          <div class="relative w-full h-full bg-black">
+            <div id="${playerBoxId}" class="w-full h-full">
+              <iframe
+                src="${escapeHtml(embedInfo.embedUrl)}"
+                title="${escapeHtml(title || 'YouTube Preview')}"
+                class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-2">
+              <a
+                href="${escapeHtml(embedInfo.originalUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/80 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white backdrop-blur-md hover:border-red-400 hover:bg-red-600/80"
+              >
+                <span>Watch on YouTube</span>
+                <i data-lucide="external-link" class="h-3 w-3"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      if (embedInfo && embedInfo.type === 'drive') {
+        return `
+          <div class="relative w-full h-full bg-black">
+            <iframe
+              src="${escapeHtml(embedInfo.embedUrl)}"
+              title="${escapeHtml(title || 'Drive Video Preview')}"
+              class="w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      }
+
+      if (embedInfo) {
+        return `
+          <div class="relative w-full h-full bg-black">
+            <iframe
+              src="${escapeHtml(embedInfo.embedUrl)}"
+              title="${escapeHtml(title || 'Video Preview')}"
+              class="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <a
+              href="${escapeHtml(embedInfo.originalUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-neutral-300 backdrop-blur-md hover:border-white/40 hover:text-white"
+            >
+              <span>Open Original Video</span>
+              <i data-lucide="external-link" class="h-3 w-3"></i>
+            </a>
+          </div>
+        `;
+      }
+
+      if (trimmedVideo) {
+        return `
+          <video
+            src="${escapeHtml(trimmedVideo)}"
+            poster="${escapeHtml(posterUrl || fallbackImg)}"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            class="w-full h-full object-cover"
+          ></video>
+        `;
+      }
+
+      return `
+        <img
+          src="${escapeHtml(posterUrl || fallbackImg)}"
+          alt="${escapeHtml(title)}"
+          onerror="this.onerror=null;this.src='${fallbackImg}'"
+          class="w-full h-full object-cover"
+        />
+      `;
+    }
+
+    function openDemoDetailsModal(demo) {
+      if (!demo) return;
+      stopCarouselAutoplay();
+
+      const modal = document.getElementById('demoDetailsModal');
+      const mediaBox = document.getElementById('modalMediaContainer');
+      mediaBox.innerHTML = buildMediaPlayerHtml(demo.videoUrl, demo.imageUrl, demo.name);
+
+      document.getElementById('modalDemoCategory').textContent = demo.category || 'Web Demo';
+      document.getElementById('modalDemoName').textContent = demo.name || '';
+      document.getElementById('modalDemoPrice').textContent = demo.startingPrice || 'Contact Us';
+      document.getElementById('modalDemoDescription').textContent = demo.description || '';
+
+      const liveWrapper = document.getElementById('modalLiveUrlWrapper');
+      const liveLink = document.getElementById('modalLiveUrlLink');
+      if (demo.websiteUrl) {
+        liveLink.href = demo.websiteUrl;
+        liveWrapper.classList.remove('hidden');
+      } else {
+        liveWrapper.classList.add('hidden');
+      }
+
+      const rawFeatures = (demo.features || '')
+        .split(/[\n,]+/)
+        .map((f) => f.trim())
+        .filter(Boolean);
+
+      const featuresList = document.getElementById('modalDemoFeaturesList');
+      featuresList.innerHTML =
+        rawFeatures.length > 0
+          ? rawFeatures
+              .map(
+                (feat) => `
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span>${escapeHtml(feat)}</span>
+              </li>
+            `
+              )
+              .join('')
+          : '<li class="text-neutral-500">Custom full-stack build tailored to your brand.</li>';
+
+      // Build automated WhatsApp message
+      const rawPhone = (demo.whatsappNumber || siteSettings.defaultWhatsapp || '').replace(
+        /[^\d]/g,
+        ''
+      );
+      const messageLines = [
+        `Hello! I am interested in this Website Demo:`,
+        ``,
+        `*Website Name:* ${demo.name || ''}`,
+        `*Category:* ${demo.category || ''}`,
+        `*Starting Price:* ${demo.startingPrice || ''}`,
+        rawFeatures.length ? `*Features:* ${rawFeatures.join(', ')}` : '',
+        demo.websiteUrl ? `*Demo Link:* ${demo.websiteUrl}` : '',
+        demo.description ? `*Details:* ${demo.description}` : '',
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
+
+      const encodedMsg = encodeURIComponent(messageLines.join('\n'));
+      const waHref = rawPhone
+        ? `https://wa.me/${rawPhone}?text=${encodedMsg}`
+        : `https://wa.me/?text=${encodedMsg}`;
+
+      document.getElementById('modalWhatsappBtn').href = waHref;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById('demoDetailsModal');
+      const mediaBox = document.getElementById('modalMediaContainer');
+      if (mediaBox) mediaBox.innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      startCarouselAutoplay();
+    }
+
+    /* ---------------------------------------------------------------------
+       3. Admin Portal Navigation & Server-Side Login
+    --------------------------------------------------------------------- */
+    function openAdminPortal() {
+      if (adminSessionToken) {
+        showAdminDashboardView();
+        refreshAdminDashboard();
+        return;
+      }
+      const loginView = document.getElementById('adminLoginView');
+      document.getElementById('adminLoginError').classList.add('hidden');
+      loginView.classList.remove('hidden');
+      loginView.classList.add('flex');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeAdminLogin() {
+      const loginView = document.getElementById('adminLoginView');
+      loginView.classList.add('hidden');
+      loginView.classList.remove('flex');
+    }
+
+    function handleAdminLoginSubmit(event) {
+      event.preventDefault();
+      const username = document.getElementById('adminUsernameInput').value.trim();
+      const password = document.getElementById('adminPasswordInput').value;
+      const errorBox = document.getElementById('adminLoginError');
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
+
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+
+      callBackend('adminLogin', [username, password])
+        .then((res) => {
+          submitBtn.disabled = false;
+          if (!res || !res.success) {
+            errorBox.textContent = res?.message || 'Authentication failed.';
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          adminSessionToken = res.token;
+          sessionStorage.setItem('synapse_admin_token', adminSessionToken);
+          document.getElementById('adminPasswordInput').value = '';
+          closeAdminLogin();
+
+          showToast('Authenticated as ' + res.username);
+          showAdminDashboardView();
+          refreshAdminDashboard();
+        })
+        .catch((err) => {
+          submitBtn.disabled = false;
+          errorBox.textContent = 'Server error: ' + err.message;
+          errorBox.classList.remove('hidden');
+        });
+    }
+
+    function showAdminDashboardView() {
+      document.getElementById('publicSiteView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToPublicSite() {
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('publicSiteView').classList.remove('hidden');
+      loadPublicWebDemos();
+    }
+
+    function handleAdminLogout() {
+      const tokenToRevoke = adminSessionToken;
+      adminSessionToken = '';
+      sessionStorage.removeItem('synapse_admin_token');
+
+      if (tokenToRevoke) {
+        callBackend('adminLogout', [tokenToRevoke]).catch(() => {});
+      }
+      showToast('Admin session ended');
+      returnToPublicSite();
+    }
+
+    /* ---------------------------------------------------------------------
+       4. Admin Dashboard Operations (CRUD, Toggle, Reorder, Settings, Logs)
+    --------------------------------------------------------------------- */
+    function refreshAdminDashboard() {
+      if (!adminSessionToken) {
+        openAdminPortal();
+        return;
+      }
+
+      callBackend('getAdminDashboardData', [adminSessionToken])
+        .then((res) => {
+          if (!res || res.unauthorized) {
+            adminSessionToken = '';
+            sessionStorage.removeItem('synapse_admin_token');
+            document.getElementById('adminDashboardView').classList.add('hidden');
+            document.getElementById('publicSiteView').classList.remove('hidden');
+            openAdminPortal();
+            showToast('Session expired. Please log in again.', true);
+            return;
+          }
+          if (!res.success) {
+            showToast(res.message || 'Error loading dashboard', true);
+            return;
+          }
+          applyDashboardState(res);
+        })
+        .catch((err) => {
+          showToast('Sync error: ' + err.message, true);
+        });
+    }
+
+    function applyDashboardState(res) {
+      adminDemosCache = res.demos || [];
+      const settings = res.settings || {};
+      const logs = res.logs || [];
+
+      document.getElementById('statTotalDemos').textContent = adminDemosCache.length;
+      document.getElementById('statActiveDemos').textContent = adminDemosCache.filter(
+        (d) => String(d.status).toLowerCase() === 'active'
+      ).length;
+      document.getElementById('statLogsCount').textContent = logs.length;
+
+      document.getElementById('settingDefaultWhatsapp').value = settings.defaultWhatsapp || '';
+      document.getElementById('settingSectionTitle').value = settings.sectionTitle || 'Our Web Demo';
+      document.getElementById('settingSectionSubtitle').value = settings.sectionSubtitle || '';
+
+      if (!document.getElementById('demoFieldId').value) {
+        document.getElementById('demoFieldOrder').value = adminDemosCache.length + 1;
+      }
+
+      renderAdminDemosTable();
+      renderAdminLogs(logs);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateAdminMediaPreviews() {
+      const imgUrl = document.getElementById('demoFieldImageUrl').value.trim();
+      const vidUrl = document.getElementById('demoFieldVideoUrl').value.trim();
+      const imgBox = document.getElementById('adminImagePreviewBox');
+      const vidBox = document.getElementById('adminVideoPreviewBox');
+
+      if (imgUrl) {
+        imgBox.innerHTML = `<img src="${escapeHtml(
+          imgUrl
+        )}" alt="Preview" class="h-full w-full object-cover" onerror="this.parentElement.innerHTML='Loading or invalid image URL'" />`;
+      } else {
+        imgBox.textContent = 'Enter Website URL or Image URL to preview';
+      }
+
+      if (vidUrl) {
+        vidBox.innerHTML = buildMediaPlayerHtml(vidUrl, imgUrl, 'Admin Video Preview');
+        if (window.lucide) window.lucide.createIcons();
+      } else {
+        vidBox.textContent = 'Enter Video URL or choose file to preview';
+      }
+    }
+
+    /**
+     * Automatically generates a live website screenshot URL when a Website URL is entered
+     */
+    function buildWebsiteScreenshotUrl(websiteUrl) {
+      let normalized = websiteUrl.trim();
+      if (!normalized) return '';
+      if (!/^https?:\/\//i.test(normalized)) {
+        normalized = 'https://' + normalized;
+      }
+      return `https://s0.wp.com/mshots/v1/${encodeURIComponent(normalized)}?w=1200&h=900`;
+    }
+
+    function handleWebsiteUrlAutoPhoto() {
+      const siteUrl = document.getElementById('demoFieldWebsiteUrl').value.trim();
+      const currentImg = document.getElementById('demoFieldImageUrl').value.trim();
+      if (!siteUrl) return;
+      if (!manualImageOverride || !currentImg) {
+        const shotUrl = buildWebsiteScreenshotUrl(siteUrl);
+        document.getElementById('demoFieldImageUrl').value = shotUrl;
+        updateAdminMediaPreviews();
+      }
+    }
+
+    function generateScreenshotFromWebsiteUrl(force) {
+      const siteUrl = document.getElementById('demoFieldWebsiteUrl').value.trim();
+      if (!siteUrl) {
+        showToast('Enter a Live Website URL first to capture its photo', true);
+        return;
+      }
+      if (force) manualImageOverride = false;
+      const shotUrl = buildWebsiteScreenshotUrl(siteUrl);
+      document.getElementById('demoFieldImageUrl').value = shotUrl;
+      updateAdminMediaPreviews();
+      showToast('Website screenshot photo generated from link');
+    }
+
+    /**
+     * Uploads local photo/video file to Google Drive via Code.gs and sets the URL
+     */
+    function handleMediaFileUpload(event, mediaType) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!adminSessionToken) {
+        openAdminPortal();
+        return;
+      }
+
+      const maxBytes = 25 * 1024 * 1024; // 25MB safe limit for Apps Script payload
+      if (file.size > maxBytes) {
+        showToast('File size must be under 25MB for direct Drive upload.', true);
+        event.target.value = '';
+        return;
+      }
+
+      const labelEl = document.getElementById(
+        mediaType === 'image' ? 'imageUploadLabel' : 'videoUploadLabel'
+      );
+      const originalLabel = labelEl ? labelEl.textContent : '';
+      if (labelEl) labelEl.textContent = 'Uploading to Drive...';
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        const dataUrl = String(reader.result || '');
+        const base64Data = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+
+        callBackend('uploadMediaToDrive', [
+          adminSessionToken,
+          file.name,
+          file.type || (mediaType === 'image' ? 'image/jpeg' : 'video/mp4'),
+          base64Data,
+        ])
+          .then((res) => {
+            if (labelEl) labelEl.textContent = originalLabel;
+            event.target.value = '';
+
+            if (!res || !res.success) {
+              showToast(res?.message || 'File upload failed', true);
+              return;
+            }
+
+            if (mediaType === 'image') {
+              manualImageOverride = true;
+              document.getElementById('demoFieldImageUrl').value = res.url;
+            } else {
+              document.getElementById('demoFieldVideoUrl').value = res.url;
+            }
+            updateAdminMediaPreviews();
+            showToast(
+              (mediaType === 'image' ? 'Photo' : 'Video') + ' uploaded to Google Drive!'
+            );
+          })
+          .catch((err) => {
+            if (labelEl) labelEl.textContent = originalLabel;
+            event.target.value = '';
+            showToast('Upload error: ' + err.message, true);
+          });
+      };
+
+      reader.onerror = function () {
+        if (labelEl) labelEl.textContent = originalLabel;
+        showToast('Unable to read selected file', true);
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * Prefills recurring base details from the last saved demo (localStorage or latest sheet row)
+     */
+    function prefillLastSavedDetails() {
+      let source = null;
+      try {
+        const savedRaw = localStorage.getItem(LAST_DEMO_STORAGE_KEY);
+        if (savedRaw) source = JSON.parse(savedRaw);
+      } catch (e) {
+        source = null;
+      }
+
+      if (!source && adminDemosCache.length > 0) {
+        source = adminDemosCache[adminDemosCache.length - 1];
+      }
+
+      if (!source) {
+        showToast('No previous demo details found yet. Save one demo first!', true);
+        return;
+      }
+
+      document.getElementById('demoFieldCategory').value = source.category || '';
+      document.getElementById('demoFieldPrice').value = source.startingPrice || '';
+      document.getElementById('demoFieldWhatsapp').value =
+        source.whatsappNumber || document.getElementById('settingDefaultWhatsapp').value || '';
+      document.getElementById('demoFieldStatus').value = source.status || 'Active';
+      document.getElementById('demoFieldDescription').value = source.description || '';
+      document.getElementById('demoFieldFeatures').value = source.features || '';
+
+      showToast('Prefilled base details from last saved demo');
+    }
+
+    function resetDemoForm() {
+      manualImageOverride = false;
+      document.getElementById('demoFieldId').value = '';
+      document.getElementById('demoFieldName').value = '';
+      document.getElementById('demoFieldCategory').value = '';
+      document.getElementById('demoFieldPrice').value = '';
+      document.getElementById('demoFieldWhatsapp').value = '';
+      document.getElementById('demoFieldImageUrl').value = '';
+      document.getElementById('demoFieldVideoUrl').value = '';
+      document.getElementById('demoFieldWebsiteUrl').value = '';
+      document.getElementById('demoFieldStatus').value = 'Active';
+      document.getElementById('demoFieldOrder').value = adminDemosCache.length + 1;
+      document.getElementById('demoFieldDescription').value = '';
+      document.getElementById('demoFieldFeatures').value = '';
+
+      document.getElementById('demoFormTitle').textContent = 'Add New Web Demo';
+      document.getElementById('saveDemoBtnText').textContent = 'Save Demo to Google Sheets';
+      document.getElementById('cancelEditDemoBtn').classList.add('hidden');
+      updateAdminMediaPreviews();
+    }
+
+    function editDemoInForm(demoId) {
+      const demo = adminDemosCache.find((d) => d.id === demoId);
+      if (!demo) return;
+
+      manualImageOverride = Boolean(demo.imageUrl);
+      document.getElementById('demoFieldId').value = demo.id || '';
+      document.getElementById('demoFieldName').value = demo.name || '';
+      document.getElementById('demoFieldCategory').value = demo.category || '';
+      document.getElementById('demoFieldPrice').value = demo.startingPrice || '';
+      document.getElementById('demoFieldWhatsapp').value = demo.whatsappNumber || '';
+      document.getElementById('demoFieldImageUrl').value = demo.imageUrl || '';
+      document.getElementById('demoFieldVideoUrl').value = demo.videoUrl || '';
+      document.getElementById('demoFieldWebsiteUrl').value = demo.websiteUrl || '';
+      document.getElementById('demoFieldStatus').value = demo.status || 'Active';
+      document.getElementById('demoFieldOrder').value = demo.displayOrder || 1;
+      document.getElementById('demoFieldDescription').value = demo.description || '';
+      document.getElementById('demoFieldFeatures').value = demo.features || '';
+
+      document.getElementById('demoFormTitle').textContent = 'Edit Web Demo: ' + demo.name;
+      document.getElementById('saveDemoBtnText').textContent = 'Update Demo in Google Sheets';
+      document.getElementById('cancelEditDemoBtn').classList.remove('hidden');
+      updateAdminMediaPreviews();
+
+      document.getElementById('adminDemoForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSaveDemoSubmit(event) {
+      event.preventDefault();
+      if (!adminSessionToken) return openAdminPortal();
+
+      const websiteUrlVal = document.getElementById('demoFieldWebsiteUrl').value.trim();
+      let imageUrlVal = document.getElementById('demoFieldImageUrl').value.trim();
+      if (!imageUrlVal && websiteUrlVal) {
+        imageUrlVal = buildWebsiteScreenshotUrl(websiteUrlVal);
+        document.getElementById('demoFieldImageUrl').value = imageUrlVal;
+      }
+
+      const btn = document.getElementById('saveDemoSubmitBtn');
+      btn.disabled = true;
+
+      const payload = {
+        id: document.getElementById('demoFieldId').value.trim(),
+        name: document.getElementById('demoFieldName').value.trim(),
+        category: document.getElementById('demoFieldCategory').value.trim(),
+        startingPrice: document.getElementById('demoFieldPrice').value.trim(),
+        whatsappNumber: document.getElementById('demoFieldWhatsapp').value.trim(),
+        imageUrl: imageUrlVal,
+        videoUrl: document.getElementById('demoFieldVideoUrl').value.trim(),
+        websiteUrl: websiteUrlVal,
+        status: document.getElementById('demoFieldStatus').value,
+        displayOrder: Number(document.getElementById('demoFieldOrder').value) || 1,
+        description: document.getElementById('demoFieldDescription').value.trim(),
+        features: document.getElementById('demoFieldFeatures').value.trim(),
+      };
+
+      // Cache last filled base details for instant reuse via "Prefill Last Details"
+      try {
+        localStorage.setItem(
+          LAST_DEMO_STORAGE_KEY,
+          JSON.stringify({
+            category: payload.category,
+            startingPrice: payload.startingPrice,
+            whatsappNumber: payload.whatsappNumber,
+            status: payload.status,
+            description: payload.description,
+            features: payload.features,
+          })
+        );
+      } catch (e) {}
+
+      callBackend('saveWebDemo', [adminSessionToken, payload])
+        .then((res) => {
+          btn.disabled = false;
+          if (!res || !res.success) {
+            showToast(res?.message || 'Save failed', true);
+            return;
+          }
+          resetDemoForm();
+          applyDashboardState(res);
+          showToast('Saved to Google Sheets (WebDemos)');
+        })
+        .catch((err) => {
+          btn.disabled = false;
+          showToast('Save error: ' + err.message, true);
+        });
+    }
+
+    function renderAdminDemosTable() {
+      const tbody = document.getElementById('adminDemosTableBody');
+      if (!tbody) return;
+
+      if (adminDemosCache.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 text-center text-neutral-500 text-xs">
+              No demos stored in Google Sheets yet. Use the form above to add your first demo.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = adminDemosCache
+        .map((demo, idx) => {
+          const isActive = String(demo.status).toLowerCase() === 'active';
+          return `
+            <tr class="hover:bg-white/[0.02]">
+              <td class="py-3.5 px-3 font-mono text-xs text-neutral-400">
+                <div class="flex items-center gap-1">
+                  <span class="w-5">${idx + 1}</span>
+                  <button
+                    type="button"
+                    onclick="moveDemoOrder(${idx}, -1)"
+                    ${idx === 0 ? 'disabled' : ''}
+                    class="rounded p-1 hover:bg-white/10 disabled:opacity-25 cursor-pointer"
+                    title="Move Up"
+                  >
+                    <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="moveDemoOrder(${idx}, 1)"
+                    ${idx === adminDemosCache.length - 1 ? 'disabled' : ''}
+                    class="rounded p-1 hover:bg-white/10 disabled:opacity-25 cursor-pointer"
+                    title="Move Down"
+                  >
+                    <i data-lucide="arrow-down" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="py-3.5 px-3">
+                <img
+                  src="${escapeHtml(demo.imageUrl)}"
+                  alt="${escapeHtml(demo.name)}"
+                  class="h-12 w-16 rounded-lg object-cover border border-white/10 bg-black"
+                />
+              </td>
+              <td class="py-3.5 px-3 font-medium text-white">${escapeHtml(demo.name)}</td>
+              <td class="py-3.5 px-3 text-xs text-neutral-400">${escapeHtml(demo.category)}</td>
+              <td class="py-3.5 px-3 font-mono text-xs text-emerald-400">${escapeHtml(demo.startingPrice)}</td>
+              <td class="py-3.5 px-3">
+                <button
+                  type="button"
+                  onclick="handleToggleDemoStatus('${escapeHtml(demo.id)}')"
+                  class="rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider border cursor-pointer ${
+                    isActive
+                      ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                      : 'border-neutral-600/40 bg-neutral-800/60 text-neutral-400'
+                  }"
+                >
+                  ${isActive ? 'Active' : 'Inactive'}
+                </button>
+              </td>
+              <td class="py-3.5 px-3 text-right space-x-2">
+                <button
+                  type="button"
+                  onclick="editDemoInForm('${escapeHtml(demo.id)}')"
+                  class="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white hover:bg-white/15 cursor-pointer"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onclick="handleDeleteDemo('${escapeHtml(demo.id)}', this)"
+                  class="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs text-red-300 hover:bg-red-500/20 cursor-pointer"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAdminLogs(logs) {
+      const container = document.getElementById('adminLogsList');
+      if (!container) return;
+
+      if (!logs || logs.length === 0) {
+        container.innerHTML = '<p class="text-xs text-neutral-500">No admin logs recorded yet.</p>';
+        return;
+      }
+
+      container.innerHTML = logs
+        .map(
+          (log) => `
+          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs">
+            <div class="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-1">
+              <span class="text-cyan-400">${escapeHtml(log.action)}</span>
+              <span>${escapeHtml(log.timestamp)}</span>
+            </div>
+            <p class="text-neutral-300">${escapeHtml(log.details)}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function handleToggleDemoStatus(demoId) {
+      if (!adminSessionToken) return openAdminPortal();
+      callBackend('toggleDemoStatus', [adminSessionToken, demoId])
+        .then((res) => {
+          if (res?.success) {
+            applyDashboardState(res);
+            showToast('Demo status updated');
+          } else {
+            showToast(res?.message || 'Status toggle failed', true);
+          }
+        })
+        .catch((err) => showToast('Status error: ' + err.message, true));
+    }
+
+    function handleDeleteDemo(demoId, btnEl) {
+      if (!adminSessionToken) return openAdminPortal();
+      if (btnEl.getAttribute('data-confirm') !== '1') {
+        btnEl.setAttribute('data-confirm', '1');
+        btnEl.textContent = 'Confirm?';
+        btnEl.classList.add('bg-red-600', 'text-white');
+        setTimeout(() => {
+          if (btnEl && document.body.contains(btnEl)) {
+            btnEl.setAttribute('data-confirm', '0');
+            btnEl.textContent = 'Delete';
+            btnEl.classList.remove('bg-red-600', 'text-white');
+          }
+        }, 3000);
+        return;
+      }
+
+      btnEl.disabled = true;
+      callBackend('deleteWebDemo', [adminSessionToken, demoId])
+        .then((res) => {
+          if (res?.success) {
+            applyDashboardState(res);
+            showToast('Demo deleted from Google Sheets');
+          } else {
+            showToast(res?.message || 'Delete failed', true);
+          }
+        })
+        .catch((err) => {
+          btnEl.disabled = false;
+          showToast('Delete error: ' + err.message, true);
+        });
+    }
+
+    function moveDemoOrder(index, direction) {
+      if (!adminSessionToken) return openAdminPortal();
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= adminDemosCache.length) return;
+
+      const reordered = [...adminDemosCache];
+      const [moved] = reordered.splice(index, 1);
+      reordered.splice(targetIndex, 0, moved);
+      adminDemosCache = reordered;
+      renderAdminDemosTable();
+      if (window.lucide) window.lucide.createIcons();
+
+      const orderedIds = reordered.map((d) => d.id);
+      callBackend('updateDemoDisplayOrders', [adminSessionToken, orderedIds])
+        .then((res) => {
+          if (res?.success) {
+            applyDashboardState(res);
+            showToast('Display order saved');
+          }
+        })
+        .catch((err) => showToast('Reorder error: ' + err.message, true));
+    }
+
+    function handleSaveSettingsSubmit(event) {
+      event.preventDefault();
+      if (!adminSessionToken) return openAdminPortal();
+
+      const settingsPayload = {
+        defaultWhatsapp: document.getElementById('settingDefaultWhatsapp').value.trim(),
+        sectionTitle: document.getElementById('settingSectionTitle').value.trim() || 'Our Web Demo',
+        sectionSubtitle: document.getElementById('settingSectionSubtitle').value.trim(),
+      };
+
+      callBackend('saveSiteSettings', [adminSessionToken, settingsPayload])
+        .then((res) => {
+          if (res?.success) {
+            applyDashboardState(res);
+            showToast('Settings saved to Google Sheets');
+          } else {
+            showToast(res?.message || 'Failed to save settings', true);
+          }
+        })
+        .catch((err) => showToast('Settings error: ' + err.message, true));
+    }
+  </script>
+<script src="/offer.js"></script>
+<script src="/live-code.js"></script>
+</body>
+</html>
