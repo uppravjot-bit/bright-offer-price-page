@@ -4,11 +4,8 @@ yar jab price page ka html code likho ge to muje ek alag se code likh kar dena .
 
 jo maine html code dya hai ise pihle se sai hai kuch nhi karna derct laga dena ase hi bas kush minimal changes karne hai aur koi images mat lagna . aur jase maine photo de hai wasa price page bna aur koi images mat bnaa . aab low token me bna do best
 
-This project was built with [Lovable](https://lovable.dev).
 
-## Build with Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c3ef59af-f53a-4539-b3a7-d645b18e10a2).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
